@@ -1,0 +1,28 @@
+DAYFIT V3 UI / 설명 가능성 보완 기록
+
+작업 기준: 기존 DAYFIT_SHARE 프로젝트. 기존 기능은 유지하고 이미 구현된 범위는 다시 만들지 않았습니다. 수정 전 전체 사본은 DAYFIT_SHARE_backup 폴더에 보관했습니다.
+
+추가·수정한 화면 파일
+- app.py: 단계 진행 상태, 실행 중 상태 알림, 실행 로그 기반 AI 과정과 모드 표시, 추천 근거 상세 보기
+- ui_components.py: 실제 실행 도구의 단계별 설명, 대안별 데이터 기반 이유, 문서 검색 결과와 직접 장소명 일치 근거의 구분, 일정 장소 카테고리 표시, 반응형 보완
+- city_visuals.py: 순서 다이어그램의 실제 장소 버튼과 상세 정보, 현재 대안에 따른 선택 상태, 개념적 일정 안내
+- app.py: 서울·부산·대전 선택 카드 사진 및 앱 내부 라이트/다크 전환
+- city_visuals.py: 지역 선택 후 CITY FIELD NOTES에 해당 도시 사진을 큰 크기로 표시. HTML 고정 높이 프레임 대신 Streamlit 이미지 요소를 사용해 원본 전체가 자연 비율로 보이게 수정
+- assets/cities/: 사용자가 제공한 seoul.jpg, daejeon.jpg, busan.jpg (이미지 워터마크 유지)
+- START_HERE.txt, TEST_PLAN.md: 실행과 실제 검증 결과 갱신
+
+보존한 항목
+- agent.py, tools.py, harness.py, rag.py
+- 팀 제공 data/와 docs/
+- 기존 도시 일러스트, 세 대안 기준, 일정·예산 차트, 색상 테마
+
+검증 요약
+- unittest 9/9 통과
+- AppTest에서 서울 추천 생성 및 대안/장소 선택 확인, 선택 전후 에이전트 호출 총 1회
+- 테마 토글의 light/dark 전환, 세 도시 카드 사진 및 선택 도시 대형 사진 확인
+- 3개 도시 × 방문 4·5·6곳 일정 생성 시나리오 확인
+- 실제 Ollama 연결과 브라우저 실화면/모바일 테스트는 미검증. 상세 기록은 TEST_PLAN.md 참조.
+- 기존 코드에 `use_container_width` 관련 Streamlit 향후 호환성 경고가 보일 수 있음. 현재 실행 예외는 없으며 이번 범위에서 대규모 변경은 하지 않았습니다.
+
+실행: `python -m streamlit run app.py --server.port 8503`
+
